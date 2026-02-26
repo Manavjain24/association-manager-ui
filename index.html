@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Association Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="navbar">
+
+    <!-- Brand + Dropdown trigger -->
+    <div class="navbar-brand" id="brandTrigger" onclick="toggleBrandDropdown(event)">
+      <div class="brand-logo">
+        <svg width="15" height="14" viewBox="0 0 15 14" fill="none">
+          <rect x="1" y="7" width="3" height="6" rx="0.5" fill="white"/>
+          <rect x="6" y="4" width="3" height="9" rx="0.5" fill="white"/>
+          <rect x="11" y="1" width="3" height="12" rx="0.5" fill="white"/>
+        </svg>
+      </div>
+      <span id="brandName">ABC Consultant enterprises</span>
+      <svg class="brand-caret" width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <polyline points="2,4 6,8 10,4" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Brand Dropdown -->
+    <div class="brand-dropdown" id="brandDropdown">
+      <div class="bd-search">
+        <input type="text" placeholder="Search by name" id="bdSearch" oninput="filterBrandDropdown(this.value)">
+      </div>
+      <div class="bd-list" id="bdList">
+        <!-- Selected / highlighted item at top -->
+        <div class="bd-item selected" onclick="selectBrand(this, 'ABC Consultant enterprises')">
+          <div class="bd-avatar" style="background:#3b82f6;">A</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'DemoTech Solutions')">
+          <div class="bd-avatar" style="background:#8b5cf6;">D</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'StartUp Inc')">
+          <div class="bd-avatar" style="background:#10b981;">S</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'TechWorks')">
+          <div class="bd-avatar" style="background:#f59e0b;">T</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'Alpha Corp')">
+          <div class="bd-avatar" style="background:#ef4444;">A</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'Mockup Technologies')">
+          <div class="bd-avatar" style="background:#6366f1;">M</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'BetaWorks Inc')">
+          <div class="bd-avatar" style="background:#0ea5e9;">B</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'Placeholder Ent')">
+          <div class="bd-avatar" style="background:#14b8a6;">P</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'TrialRun Solutions')">
+          <div class="bd-avatar" style="background:#f97316;">T</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'Prototype Labs')">
+          <div class="bd-avatar" style="background:#ec4899;">P</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+        <div class="bd-item" onclick="selectBrand(this, 'ExampleSoft Tec')">
+          <div class="bd-avatar" style="background:#84cc16;">E</div>
+          <div class="bd-info">
+            <span class="bd-name">DemoTech Solutions</span>
+            <span class="bd-desc">Management Grants permission-b...</span>
+          </div>
+        </div>
+      </div>
+      <div class="bd-actions">
+        <button class="bd-action-btn" onclick="closeBrandDropdown()">+ Add New Profile</button>
+      </div>
+      <div class="bd-footer">
+        <button class="bd-footer-btn" onclick="closeBrandDropdown()">+ Add New Assocations</button>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <div class="navbar-links">
+      <a href="#">Simulators</a>
+      <a href="#">Companies</a>
+      <a href="#" class="active">Role Manager</a>
+      <a href="#">Library</a>
+    </div>
+
+    <!-- Right side -->
+    <div class="navbar-right">
+      <span class="nav-label">Super Admin</span>
+      <button class="nav-btn" title="Notifications">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <button class="nav-btn" title="Profile">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════ APP BODY ══════════════ -->
+  <div class="app-body">
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>10 Results founded</span>
+        <button class="btn-addnew">+ Add New</button>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="searchInput" placeholder="Search by name" oninput="filterSidebar(this.value)">
+      </div>
+
+      <!-- Tree view -->
+      <div class="sidebar-scroll" id="sidebarTree">
+
+        <!-- Node 1: leaf -->
+        <div class="tree-node" data-lbl="associations">
+          <div class="tree-row leaf">
+            <span class="node-icon leaf-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#9ca3af"/></svg>
+            </span>
+            <div class="node-text">
+              <span class="node-title">Associations</span>
+              <span class="node-desc">Grants permission-based access to the Simulator</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 2: parent, collapsed -->
+        <div class="tree-node" data-lbl="associations">
+          <div class="tree-row parent" onclick="toggleNode(this)">
+            <span class="node-icon expand-icon">
+              <svg class="caret-svg" width="10" height="10" viewBox="0 0 10 10">
+                <polyline points="2,3 5,7 8,3" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="node-text">
+              <span class="node-title">Associations</span>
+              <span class="node-desc">Grants permission-based access to the Simulator</span>
+            </div>
+          </div>
+          <div class="tree-children collapsed">
+            <div class="tree-row child-row selectable" onclick="selectNode(this)" style="padding-left:26px">
+              <span class="node-icon leaf-icon">
+                <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#9ca3af"/></svg>
+              </span>
+              <div class="node-text">
+                <span class="node-title">Associations</span>
+                <span class="node-desc">Grants permission-based access to the Simulator</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node 3: OPEN, L2 children, one with grandchild, one active -->
+        <div class="tree-node open" data-lbl="associations">
+          <div class="tree-row parent" onclick="toggleNode(this)">
+            <span class="node-icon expand-icon">
+              <svg class="caret-svg" width="10" height="10" viewBox="0 0 10 10">
+                <polyline points="2,3 5,7 8,3" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="node-text">
+              <span class="node-title">Associations</span>
+              <span class="node-desc">Grants permission-based access to the Simulator</span>
+            </div>
+          </div>
+          <div class="tree-children">
+            <div class="tree-row child-row parent" onclick="toggleChildNode(this)" style="padding-left:20px">
+              <span class="node-icon expand-icon">
+                <svg class="caret-svg" width="10" height="10" viewBox="0 0 10 10">
+                  <polyline points="2,3 5,7 8,3" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="node-text">
+                <span class="node-title">Associations</span>
+                <span class="node-desc">Grants permission-based access to the Simulator</span>
+              </div>
+            </div>
+            <div class="tree-grandchildren collapsed">
+              <div class="tree-row child-row selectable" onclick="selectNode(this)" style="padding-left:36px">
+                <span class="node-icon leaf-icon">
+                  <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#9ca3af"/></svg>
+                </span>
+                <div class="node-text">
+                  <span class="node-title">Associations</span>
+                  <span class="node-desc">Grants permission-based access to the Simulator</span>
+                </div>
+              </div>
+            </div>
+            <div class="tree-row child-row selectable active" onclick="selectNode(this)" style="padding-left:20px">
+              <span class="node-icon leaf-icon">
+                <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#2563eb"/></svg>
+              </span>
+              <div class="node-text">
+                <span class="node-title">Associations</span>
+                <span class="node-desc">Grants permission-based access to the Simulator</span>
+              </div>
+            </div>
+            <button class="add-role-btn">+ Add New Role</button>
+          </div>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="tree-node" data-lbl="associations">
+          <div class="tree-row parent" onclick="toggleNode(this)">
+            <span class="node-icon expand-icon">
+              <svg class="caret-svg" width="10" height="10" viewBox="0 0 10 10">
+                <polyline points="2,3 5,7 8,3" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="node-text">
+              <span class="node-title">Associations</span>
+              <span class="node-desc">Grants permission-based access to the Simulator</span>
+            </div>
+          </div>
+          <div class="tree-children collapsed">
+            <div class="tree-row child-row selectable" onclick="selectNode(this)" style="padding-left:20px">
+              <span class="node-icon leaf-icon">
+                <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#9ca3af"/></svg>
+              </span>
+              <div class="node-text">
+                <span class="node-title">Associations</span>
+                <span class="node-desc">Grants permission-based access to the Simulator</span>
+              </div>
+            </div>
+            <button class="add-role-btn">+ Add New Role</button>
+          </div>
+        </div>
+
+        <!-- Node 5 -->
+        <div class="tree-node" data-lbl="associations">
+          <div class="tree-row parent" onclick="toggleNode(this)">
+            <span class="node-icon expand-icon">
+              <svg class="caret-svg" width="10" height="10" viewBox="0 0 10 10">
+                <polyline points="2,3 5,7 8,3" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="node-text">
+              <span class="node-title">Associations</span>
+              <span class="node-desc">Grants permission-based access to the Simulator</span>
+            </div>
+          </div>
+          <div class="tree-children collapsed">
+            <div class="tree-row child-row selectable" onclick="selectNode(this)" style="padding-left:20px">
+              <span class="node-icon leaf-icon">
+                <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#9ca3af"/></svg>
+              </span>
+              <div class="node-text">
+                <span class="node-title">Associations</span>
+                <span class="node-desc">Grants permission-based access to the Simulator</span>
+              </div>
+            </div>
+            <button class="add-role-btn">+ Add New Role</button>
+          </div>
+        </div>
+
+      </div><!-- /sidebarTree -->
+    </aside>
+
+    <!-- ══════════════ MAIN ══════════════ -->
+    <main class="main">
+
+      <!-- ── ACTION TOOLBAR ── -->
+      <div class="action-toolbar">
+        <!-- Left: ABN badge group -->
+        <div class="toolbar-left">
+          <div class="abn-group">
+            <span class="abn-badge">A</span>
+            <span class="abn-badge">B</span>
+            <span class="abn-badge">N</span>
+          </div>
+          <button class="tb-icon-btn" title="View options">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right: Change View, Reset All, Undo, Redo, Save Changes -->
+        <div class="toolbar-right">
+          <button class="tb-btn" onclick="handleChangeView()">
+            Change View
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M1 18s4 4 11 4 11-4 11-4"/>
+              <line x1="1" y1="12" x2="23" y2="12"/>
+            </svg>
+          </button>
+          <button class="tb-btn" onclick="handleResetAll()">
+            Reset All
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+            </svg>
+          </button>
+          <button class="tb-icon-btn" title="Undo" onclick="handleUndo()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 14 4 9 9 4"/>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+            </svg>
+          </button>
+          <button class="tb-icon-btn" title="Redo" onclick="handleRedo()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 14 20 9 15 4"/>
+              <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+            </svg>
+          </button>
+          <button class="tb-save-btn" id="saveBtn" onclick="handleSave()">
+            Save Changes
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- User Manager Card -->
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <div class="ctitle">User Manager</div>
+            <div class="csub">Choose your Company type you like to signup</div>
+          </div>
+          <button class="more-dots">···</button>
+        </div>
+        <div class="assoc-row">
+          <div class="assoc-fire">🔥</div>
+          <div>
+            <div class="aname">Associations</div>
+            <div class="aprimary">Primary</div>
+            <div class="adesc">Grants permission-based access to the Simulator module and its associated data.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator + Form Card -->
+      <div class="card">
+
+        <!-- Simulator header -->
+        <div class="sec-hd">
+          <span class="sec-title">Simulator</span>
+          <div class="sec-right">
+            <span class="adv-text">Advanced</span>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+                <span class="switch-label on-label">ON</span>
+                <span class="switch-label off-label">OFF</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Module row 1 — ON -->
+        <div class="mod-row">
+          <div class="mod-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/>
+              <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="mname">Access Simulator</div>
+            <div class="mdesc">Grants permission-based access to the Simulator module and its associated data.</div>
+          </div>
+          <div class="mod-tgl">
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+                <span class="switch-label on-label">ON</span>
+                <span class="switch-label off-label">OFF</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Module row 2 — OFF -->
+        <div class="mod-row">
+          <div class="mod-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/>
+              <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="mname">Access Simulator</div>
+            <div class="mdesc">Grants permission-based access to the Simulator module and its associated data.</div>
+          </div>
+          <div class="mod-tgl">
+            <label class="switch">
+              <input type="checkbox">
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+                <span class="switch-label on-label">ON</span>
+                <span class="switch-label off-label">OFF</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-wrap">
+          <div class="form-profile-row">
+  <div class="logo-wrap">
+    <div class="logo-upload" id="logoBox" onclick="document.getElementById('logoFile').click()">
+      <input type="file" id="logoFile" accept="image/*" onchange="previewLogo(event)">
+      <span class="logo-plus">+</span>
+      <span class="logo-lbl">Your Logo</span>
+    </div>
+
+    <!-- NEW BUTTON ADDED -->
+    <button class="logo-add-assoc" type="button" onclick="addNewAssociation()">
+      + Add New Associations
+    </button>
+  </div>
+
+  <div class="name-fields">
+    <input class="fi" type="text" placeholder="Last Name*">
+    <input class="fi" type="text" placeholder="First name *">
+  </div>
+</div>
+
+          <div class="form-row2">
+            <input class="fi" type="text" placeholder="First name *">
+            <input class="fi" type="text" placeholder="Last Name*">
+          </div>
+          <input class="fi mb8 full" type="email" placeholder="infor@gmailc.com">
+          <input class="fi err mb8 full" type="text" placeholder="Designation*">
+          <div class="phone-wrap">
+            <div class="phone-pre">
+              <span class="flag">🇺🇸</span>
+              <span class="phone-code">+01</span>
+              <div class="caret"></div>
+            </div>
+            <input class="phone-fi" type="tel" placeholder="99999 99999*">
+          </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="um-row">
+          <span class="um-title">User Management</span>
+          <div class="um-right">
+            <span class="adv-text">Advanced</span>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+                <span class="switch-label on-label">ON</span>
+                <span class="switch-label off-label">OFF</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+      </div><!-- /card -->
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Overlay to close brand dropdown on outside click -->
+  <div class="overlay" id="dropdownOverlay" onclick="closeBrandDropdown()"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
